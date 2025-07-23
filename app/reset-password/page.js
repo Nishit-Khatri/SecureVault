@@ -23,10 +23,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useToast } from "@/components/ToastProvider";
 import axios from "axios"; 
+import { getLocalStorage,removeLocalStorage } from "../utils/storage";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
-  const email = localStorage.getItem("email")
+  const email = getLocalStorage("email")
 
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -144,7 +145,7 @@ if (!allValid) {
     if (req.status === 200) {
       setIsSuccess(true);
       showToast("Password updated successfully! 🎉", "success");
-      localStorage.removeItem("email");
+      removeLocalStorage("email");
     }
   } catch (error) {
     const status = error?.response?.status;

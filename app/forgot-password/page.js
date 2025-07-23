@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useToast } from "@/components/ToastProvider";
 import axios from "axios";
+import { setLocalStorage } from "../utils/storage";
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -50,7 +51,7 @@ export default function ForgotPasswordPage() {
 
     if (req.status === 200) {
       showToast("Email found! Redirecting to reset password...", "success");
-      localStorage.setItem("email", email);
+      setLocalStorage("email", email);
       setTimeout(() => {
         router.push("/reset-password");
       }, 700);

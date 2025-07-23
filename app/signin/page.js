@@ -17,6 +17,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useSession, signIn } from "next-auth/react";
 import { useToast } from "@/components/ToastProvider";
+import { getLocalStorage,setLocalStorage } from "../utils/storage";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function SignInPage() {
         `/api/signin?email=${formData.email}&pass=${formData.password}`
       );
 
-      localStorage.setItem("email", formData.email);
+      setLocalStorage("email", formData.email);
 
       setTimeout(() => {
         showToast("Login successful! Welcome to SecureVault! 🎉", "success");
@@ -86,7 +87,7 @@ export default function SignInPage() {
     if (!email) return;
 
     // If email already stored, skip
-    const storedEmail = localStorage.getItem("email");
+    const storedEmail = getLocalStorage("email");
     if (storedEmail?.toLowerCase() === email.toLowerCase()) {
       // Email already stored, redirect if needed
       setTimeout(() => {
@@ -105,7 +106,7 @@ export default function SignInPage() {
           email: session.user.email,
         });
 
-        localStorage.setItem("email", email);
+        setLocalStorage("email", email);
         console.log("Signed in and saved user");
 
         setTimeout(() => {

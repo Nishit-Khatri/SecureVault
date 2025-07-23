@@ -16,20 +16,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import axios from "axios";
 import { useToast } from "@/components/ToastProvider";
-
+import { getLocalStorage } from "../utils/storage";
 
 export default function ProfilePage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
- const {showToast} = useToast()
+  const { showToast } = useToast();
 
-  useEffect(() => {
   const userDetails = async () => {
-    if (typeof window === "undefined") return; // ✅ prevent server execution
-
     try {
-      const email = localStorage.getItem("email");
+      const email = getLocalStorage("email");
       if (!email) {
         showToast("No user found in local storage", "error");
         setIsLoading(false);
@@ -49,10 +46,9 @@ export default function ProfilePage() {
     }
   };
 
-  userDetails();
-}, []);
- // run once on mount
-
+  useEffect(() => {
+    userDetails();
+  }, []); // run once on mount
 
   const handleLogout = () => {
     showToast("Signing you out...", "info");
@@ -65,19 +61,17 @@ export default function ProfilePage() {
   const handleUserUpdate = (updatedUserData) => {
     setUser(updatedUserData);
   };
-  
 
   const handleBack = () => {
     router.push("/dashboard");
   };
 
-  const saved = localStorage.getItem("saved");
+  const saved = getLocalStorage("saved");
   const savedStats = JSON.parse(saved);
 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
           <p className="text-white">Loading your profile...</p>
@@ -92,8 +86,6 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-slate-900">
-     
-
       {/* Navbar */}
       <nav className="bg-white/10 backdrop-blur-lg border-b border-white/20 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

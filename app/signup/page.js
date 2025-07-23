@@ -17,6 +17,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useSession, signIn } from "next-auth/react";
 import { useToast } from "@/components/ToastProvider";
+import { setLocalStorage,getLocalStorage } from "../utils/storage";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -94,7 +95,7 @@ export default function SignUpPage() {
     const email = session?.user?.email;
     const name = session?.user?.name;
     if (!email || !name) return;
-    const storedEmail = localStorage.getItem("email");
+    const storedEmail = getLocalStorage("email");
 
     // If email is already stored, just redirect
     if (storedEmail?.toLowerCase() === email.toLowerCase()) {
@@ -114,7 +115,7 @@ export default function SignUpPage() {
           email,
         });
 
-        localStorage.setItem("email", email);
+        setLocalStorage("email", email);
         console.log("User signed up and saved");
 
         setTimeout(() => {

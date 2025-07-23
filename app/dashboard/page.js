@@ -6,6 +6,7 @@ import Dashboard from "@/components/dashboard";
 import axios from "axios";
 import { signOut } from "next-auth/react";
 import { useToast } from "@/components/ToastProvider";
+import { getLocalStorage } from "../utils/storage";
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
@@ -14,7 +15,7 @@ export default function DashboardPage() {
 
   const userDetails = async () => {
   try {
-    const email = localStorage.getItem("email");
+    const email = getLocalStorage("email");
     if (!email) {
       setIsLoading(false);
       return;

@@ -31,8 +31,6 @@ import {
   Copy,
   Check,
   CheckCircle,
-  XCircle,
-  AlertCircle,
   AlertTriangle,
   Loader2,
 } from "lucide-react";
@@ -55,6 +53,7 @@ import {
 } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
 import { useToast } from "./ToastProvider";
+import { setLocalStorage,getLocalStorage,removeLocalStorage } from "@/app/utils/storage";
 
 // Delete Confirmation Dialog
 const DeleteConfirmDialog = ({ isOpen, onClose, onConfirm, passwordTitle }) => {
@@ -227,7 +226,7 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
   const savedPasswords = async () => {
     try {
       const req = await axios.get(
-        `/api/savedPasswords?email=${localStorage.getItem("email")}`
+        `/api/savedPasswords?email=${getLocalStorage("email")}`
       );
 
       if (req.status === 200) {
@@ -272,7 +271,7 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
 
   // Save to localStorage once, after reduce
   const savedStats = JSON.stringify(passwordStats);
-  localStorage.setItem("saved", savedStats);
+  setLocalStorage("saved", savedStats);
 
   const togglePasswordVisibility = (_id) => {
     setShowPasswords((prev) => ({
@@ -301,7 +300,7 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
   );
 
   const handleAddPassword = async () => {
-    const email = localStorage.getItem("email");
+    const email = getLocalStorage("email");
 
     if (newPassword.title && newPassword.username && newPassword.password) {
       try {
@@ -414,7 +413,7 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
 
   const confirmDelete = async () => {
     const { password } = deleteDialog;
-    const email = password.email || localStorage.getItem("email");
+    const email = password.email || getLocalStorage("email");
 
     if (password && password._id && email) {
       try {
@@ -456,8 +455,8 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
   const confirmLogout = () => {
     setLogoutDialog(false);
     onLogout();
-    localStorage.removeItem("saved");
-    localStorage.removeItem("email");
+    removeLocalStorage("saved");
+    removeLocalStorage("email");
     showToast("Successfully signed out! See you soon! 👋", "success");
   };
 
