@@ -24,31 +24,34 @@ export default function ProfilePage() {
   const [isLoading, setIsLoading] = useState(true);
  const {showToast} = useToast()
 
+  useEffect(() => {
   const userDetails = async () => {
-  try {
-    const email = localStorage.getItem("email");
-    if (!email) {
-      showToast("No user found in local storage", "error");
+    if (typeof window === "undefined") return; // ✅ prevent server execution
+
+    try {
+      const email = localStorage.getItem("email");
+      if (!email) {
+        showToast("No user found in local storage", "error");
+        setIsLoading(false);
+        return;
+      }
+
+      const res = await axios.get(`/api/userDetails?email=${email}`);
+      setUser({
+        name: res.data.userName,
+        email: res.data.userEmail,
+      });
+    } catch (error) {
+      console.error("Failed to fetch user details:", error);
+      showToast("Failed to load user info", "error");
+    } finally {
       setIsLoading(false);
-      return;
     }
+  };
 
-    const res = await axios.get(`/api/userDetails?email=${email}`);
-    setUser({
-      name: res.data.userName,
-      email: res.data.userEmail,
-    });
-  } catch (error) {
-    console.error("Failed to fetch user details:", error);
-    showToast("Failed to load user info", "error");
-  } finally {
-    setIsLoading(false);
-  }
-};
-
-useEffect(() => {
-  userDetails(); // no need to wrap in extra fetchData
-}, []); // run once on mount
+  userDetails();
+}, []);
+ // run once on mount
 
 
   const handleLogout = () => {

@@ -27,7 +27,6 @@ import axios from "axios";
 export default function ResetPasswordPage() {
   const router = useRouter();
   const email = localStorage.getItem("email")
-  let score = 0
 
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
