@@ -11,8 +11,7 @@
 ---
 
 ## 📌 About
-SecureVault is a **privacy-first password manager** that ensures your credentials remain **encrypted locally** before they ever leave your device.  
-With **cross-device sync** and **secure sharing**, it’s designed for people who take security seriously.
+SecureVault is a **privacy-first password manager** that ensures your credentials remain **encrypted locally** before they ever leave your device. With **cross-device sync** and **secure sharing**, it’s designed for people who take security seriously.
 
 ---
 
