@@ -529,10 +529,6 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
                   <User className="mr-2 h-4 w-4" />
                   Profile Settings
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-white hover:bg-white/10 cursor-pointer">
-                  <Shield className="mr-2 h-4 w-4" />
-                  Security
-                </DropdownMenuItem>
                 <DropdownMenuSeparator className="bg-white/20" />
                 <DropdownMenuItem
                   className="text-red-400 hover:bg-red-500/10 cursor-pointer"

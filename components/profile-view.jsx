@@ -5,9 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
 import { ArrowLeft, Camera, Settings, CheckCircle, Loader2, Shield } from "lucide-react"
 import React from "react"
 
@@ -31,64 +29,7 @@ const ProfileView = React.memo(({ user, onBack, onUserUpdate, showToast, passwor
   const handleProfileEmailChange = useCallback((e) => {
     setProfileEmail(e.target.value)
   }, [])
-
-  const handleCurrentPasswordChange = useCallback((e) => {
-    setCurrentPassword(e.target.value)
-  }, [])
-
-  const handleNewPasswordChange = useCallback((e) => {
-    setNewPasswordField(e.target.value)
-  }, [])
-
-  const handleConfirmPasswordChange = useCallback((e) => {
-    setConfirmPassword(e.target.value)
-  }, [])
-
-  const handleFileUpload = useCallback(
-    (event) => {
-      const file = event.target.files[0]
-      if (file) {
-        if (file.type.startsWith("image/")) {
-          const reader = new FileReader()
-          reader.onload = (e) => {
-            setProfileAvatar(e.target.result)
-          }
-          reader.readAsDataURL(file)
-          showToast("Photo uploaded successfully! 📸", "success")
-        } else {
-          showToast("Please select a valid image file", "error")
-        }
-      }
-    },
-    [showToast],
-  )
-
-  const handleUpdateProfile = useCallback(() => {
-    if (profileName && profileEmail) {
-      setIsSaving(true)
-
-      // Simulate API call with animation
-      setTimeout(() => {
-        // Update user data in parent component
-        onUserUpdate({
-          ...user,
-          name: profileName,
-          email: profileEmail,
-          avatar: profileAvatar,
-        })
-
-        setIsSaving(false)
-        showToast("Profile updated successfully! 👤", "success")
-
-        // Reset password fields
-        setCurrentPassword("")
-        setNewPasswordField("")
-        setConfirmPassword("")
-      }, 2000)
-    } else {
-      showToast("Please fill in all required fields", "warning")
-    }
-  }, [profileName, profileEmail, profileAvatar, user, onUserUpdate, showToast])
+ 
 
   return (
     <div className="max-w-screen mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -116,18 +57,9 @@ const ProfileView = React.memo(({ user, onBack, onUserUpdate, showToast, passwor
                       .join("")}
                   </AvatarFallback>
                 </Avatar>
-                <Button
-                  size="sm"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="absolute -bottom-2 -right-2 h-8 w-8 rounded-full bg-blue-500 hover:bg-blue-600 transition-all transform hover:scale-110"
-                >
-                  <Camera className="h-4 w-4" />
-                </Button>
-                <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
               </div>
               <h3 className="text-xl font-semibold text-white mb-1">{profileName}</h3>
               <p className="text-gray-300 mb-4">{profileEmail}</p>
-              <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30">Premium User</Badge>
             </div>
           </CardContent>
         </Card>
@@ -150,6 +82,7 @@ const ProfileView = React.memo(({ user, onBack, onUserUpdate, showToast, passwor
                   id="profile-name"
                   value={profileName}
                   onChange={handleProfileNameChange}
+                  disabled
                   className="bg-slate-700 border-slate-600 text-white focus:ring-2 focus:ring-blue-500 transition-all"
                 />
               </div>
@@ -162,81 +95,10 @@ const ProfileView = React.memo(({ user, onBack, onUserUpdate, showToast, passwor
                   type="email"
                   value={profileEmail}
                   onChange={handleProfileEmailChange}
+                  disabled
                   className="bg-slate-700 border-slate-600 text-white focus:ring-2 focus:ring-blue-500 transition-all"
                 />
               </div>
-            </div>
-
-            <Separator className="bg-slate-600" />
-
-            <div className="space-y-4">
-              <h4 className="text-lg font-medium text-white">Security Settings</h4>
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="current-password" className="text-white">
-                    Current Password
-                  </Label>
-                  <Input
-                    id="current-password"
-                    type="password"
-                    placeholder="Enter current password"
-                    value={currentPassword}
-                    onChange={handleCurrentPasswordChange}
-                    className="bg-slate-700 border-slate-600 text-white focus:ring-2 focus:ring-blue-500 transition-all"
-                  />
-                </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="new-password" className="text-white">
-                      New Password
-                    </Label>
-                    <Input
-                      id="new-password"
-                      type="password"
-                      placeholder="Enter new password"
-                      value={newPasswordField}
-                      onChange={handleNewPasswordChange}
-                      className="bg-slate-700 border-slate-600 text-white focus:ring-2 focus:ring-blue-500 transition-all"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="confirm-new-password" className="text-white">
-                      Confirm New Password
-                    </Label>
-                    <Input
-                      id="confirm-new-password"
-                      type="password"
-                      placeholder="Confirm new password"
-                      value={confirmPassword}
-                      onChange={handleConfirmPasswordChange}
-                      className="bg-slate-700 border-slate-600 text-white focus:ring-2 focus:ring-blue-500 transition-all"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end space-x-3 pt-4">
-              <Button variant="outline" className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
-                Cancel
-              </Button>
-              <Button
-                onClick={handleUpdateProfile}
-                disabled={isSaving}
-                className="bg-blue-500 hover:bg-blue-600 text-white transition-all transform hover:scale-105 min-w-[140px]"
-              >
-                {isSaving ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    Save Changes
-                  </>
-                )}
-              </Button>
             </div>
           </CardContent>
         </Card>
