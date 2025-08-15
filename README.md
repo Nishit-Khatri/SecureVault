@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+<!-- Banner or Logo -->
+<p align="center">
+  <img src="./public/icon.svg" alt="SecureVault Logo" width="100"/>
+</p>
 
-## Getting Started
+<h1 align="center"> SecureVault</h1>
+<p align="center">
+  Your passwords, secured with <b>AES-256 encryption</b> & <b>zero-knowledge architecture</b>.
+</p>
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 📌 About
+SecureVault is a **privacy-first password manager** that ensures your credentials remain **encrypted locally** before they ever leave your device.  
+With **cross-device sync** and **secure sharing**, it’s designed for people who take security seriously.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🚀 Live Demo
+🔗 **[securevaultapp.vercel.app](https://securevaultapp.vercel.app)**  
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ✨ Features
+- 🔒 **AES-256 Encryption** — Industry-standard security.
+- 👁 **Zero-Knowledge Design** — We never see your passwords.
+- 🤝 **Secure Sharing** — Share credentials without compromising safety.
+- 🌐 **Cross-Device Sync** — Access anywhere, anytime.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Tech Stack
+![NextJS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)&nbsp; &nbsp;![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)&nbsp; &nbsp;![Radix UI](https://img.shields.io/badge/radix%20ui-161618.svg?style=for-the-badge&logo=radix-ui&logoColor=white)&nbsp; &nbsp;![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📦 Installation
+1. **Clone the repository**
+    ```bash
+    git clone https://github.com/Nishit-Khatri/SecureVault.git
 
-## Deploy on Vercel
+    ```
+2. **Install dependencies**
+    ```bash
+    npm install
+    ```
+3. **Run the development server**
+    ```bash
+    npm run dev
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📸 Screenshots
+ Sign In Screen  
+
+![Sign In](./public/Screenshots/Sign%20In%20Screen.png)
+
+ Dashboard  
+
+![Dashboard](./public/Screenshots/Dashboard.png)
+
+ Add Password 
+ 
+ ![Add Password](./public/Screenshots/Add%20Password.png) 
+
+---
