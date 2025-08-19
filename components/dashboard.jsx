@@ -26,6 +26,15 @@ import {
   Mail,
   CreditCard,
   Shield,
+  ShoppingCart,
+  Briefcase,
+  Gamepad2,
+  Plane,
+  Settings,
+  Heart,
+  BookOpen,
+  Film,
+  Folder,
   User,
   LogOut,
   Copy,
@@ -53,7 +62,11 @@ import {
 } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
 import { useToast } from "./ToastProvider";
-import { setLocalStorage,getLocalStorage,removeLocalStorage } from "@/app/utils/storage";
+import {
+  setLocalStorage,
+  getLocalStorage,
+  removeLocalStorage,
+} from "@/app/utils/storage";
 
 // Delete Confirmation Dialog
 const DeleteConfirmDialog = ({ isOpen, onClose, onConfirm, passwordTitle }) => {
@@ -216,8 +229,18 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
       Development: { icon: Globe, color: "bg-green-500", emoji: "💻" },
       Finance: { icon: CreditCard, color: "bg-blue-500", emoji: "💳" },
       Social: { icon: User, color: "bg-purple-500", emoji: "👥" },
-      Entertainment: { icon: Globe, color: "bg-yellow-500", emoji: "🎬" },
+      Entertainment: { icon: Film, color: "bg-yellow-500", emoji: "🎬" },
+      Shopping: { icon: ShoppingCart, color: "bg-pink-500", emoji: "🛒" },
+      Work: { icon: Briefcase, color: "bg-orange-500", emoji: "🏢" },
+      Gaming: { icon: Gamepad2, color: "bg-indigo-500", emoji: "🎮" },
+      Travel: { icon: Plane, color: "bg-teal-500", emoji: "✈️" },
+      Utilities: { icon: Settings, color: "bg-gray-500", emoji: "🔌" },
+      Health: { icon: Heart, color: "bg-rose-500", emoji: "❤️" },
+      Education: { icon: BookOpen, color: "bg-lime-600", emoji: "📚" },
+      Government: { icon: Shield, color: "bg-cyan-600", emoji: "🏛️" },
+      Other: { icon: Folder, color: "bg-gray-400", emoji: "📂" },
     };
+
     return (
       configs[category] || { icon: Globe, color: "bg-slate-500", emoji: "🔒" }
     );
@@ -696,6 +719,15 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
                       <SelectItem value="Entertainment">
                         🎬 Entertainment
                       </SelectItem>
+                      <SelectItem value="Shopping">🛒 Shopping</SelectItem>
+                      <SelectItem value="Work">🏢 Work</SelectItem>
+                      <SelectItem value="Gaming">🎮 Gaming</SelectItem>
+                      <SelectItem value="Travel">✈️ Travel</SelectItem>
+                      <SelectItem value="Utilities">🔌 Utilities</SelectItem>
+                      <SelectItem value="Health">❤️ Health</SelectItem>
+                      <SelectItem value="Education">📚 Education</SelectItem>
+                      <SelectItem value="Government">🏛️ Government</SelectItem>
+                      <SelectItem value="Other">📂 Other</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -720,53 +752,7 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
           </Dialog>
         </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
-          <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-white">
-                Total Passwords
-              </CardTitle>
-              <Shield className="h-4 w-4 text-blue-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">
-                {passwords.length}
-              </div>
-              <p className="text-xs text-gray-300">Securely stored</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-white">
-                Strong Passwords
-              </CardTitle>
-              <Shield className="h-4 w-4 text-emerald-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">
-                {passwordStats.strong}
-              </div>
-              <p className="text-xs text-gray-300">
-                Meeting security standards
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105 sm:col-span-2 lg:col-span-1">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-white">
-                Weak Passwords
-              </CardTitle>
-              <Shield className="h-4 w-4 text-red-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">
-                {passwordStats.weak}
-              </div>
-              <p className="text-xs text-gray-300">Need attention</p>
-            </CardContent>
-          </Card>
-        </div>
+        
 
         {/* Password List */}
         <div className="space-y-4">
@@ -988,6 +974,54 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
           ))}
         </div>
 
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-8">
+          <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-white">
+                Total Passwords
+              </CardTitle>
+              <Shield className="h-4 w-4 text-blue-400" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-white">
+                {passwords.length}
+              </div>
+              <p className="text-xs text-gray-300">Securely stored</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-white">
+                Strong Passwords
+              </CardTitle>
+              <Shield className="h-4 w-4 text-emerald-400" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-white">
+                {passwordStats.strong}
+              </div>
+              <p className="text-xs text-gray-300">
+                Meeting security standards
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105 sm:col-span-2 lg:col-span-1">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-white">
+                Weak Passwords
+              </CardTitle>
+              <Shield className="h-4 w-4 text-red-400" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-white">
+                {passwordStats.weak}
+              </div>
+              <p className="text-xs text-gray-300">Need attention</p>
+            </CardContent>
+          </Card>
+        </div>
+
         {filteredPasswords.length === 0 && (
           <div className="text-center py-12 animate-fade-in">
             <Shield className="w-16 h-16 text-gray-400 mx-auto mb-4 animate-pulse" />
@@ -1073,19 +1107,6 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
                       )}
                     </Button>
                   </div>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() =>
-                      setEditingPassword({
-                        ...editingPassword,
-                        password: generatePassword(),
-                      })
-                    }
-                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 transition-all transform hover:scale-105"
-                  >
-                    Generate
-                  </Button>
                 </div>
                 {editingPassword.password && (
                   <div className="flex items-center space-x-2 mt-1">
@@ -1140,6 +1161,15 @@ export default function Dashboard({ user, onLogout, onUserUpdate }) {
                     <SelectItem value="Entertainment">
                       🎬 Entertainment
                     </SelectItem>
+                    <SelectItem value="Shopping">🛒 Shopping</SelectItem>
+                    <SelectItem value="Work">🏢 Work</SelectItem>
+                    <SelectItem value="Gaming">🎮 Gaming</SelectItem>
+                    <SelectItem value="Travel">✈️ Travel</SelectItem>
+                    <SelectItem value="Utilities">🔌 Utilities</SelectItem>
+                    <SelectItem value="Health">❤️ Health</SelectItem>
+                    <SelectItem value="Education">📚 Education</SelectItem>
+                    <SelectItem value="Government">🏛️ Government</SelectItem>
+                    <SelectItem value="Other">📂 Other</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
